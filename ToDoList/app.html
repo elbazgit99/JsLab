@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+
+      <h1>My tasks</h1>
+      <form id="todo-form" class="add">
+        <input
+          id="todo-input"
+          name="title"
+          placeholder="What needs to be done?"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+
+      </form>
+      <p id="todo-error" class="error" hidden>Please type a task first.</p>
+      <fieldset class="filters" aria-label="Filter tasks">
+        <label >
+          <input name="todoCheck"  type="radio" data-filter="all" class="active">
+          <span class="inSpns">All</span>
+        </label>
+        <label >
+          <input name="todoCheck" type="radio" data-filter="active">
+          <span class="inSpns">Active</span>
+        </label>
+        <label >
+          <input name="todoCheck" type="radio" data-filter="done">
+          <span class="inSpns">Done</span>
+        </label>
+        
+      </fieldset>
+
+      <ul id="todo-list" class="list"></ul>
+      <p id="todo-count" class="count"></p>
+
+    </main>
+    <!-- <script src="app.js"></script>  // NOTE : WHERE CAUSING ERROR BECAUSE
+     OF TWINCE DECLARING Uncaught SyntaxError: Identifier 'tasks' has already been declared (at app.js:1:1) -->
+  </body>
+</html>
