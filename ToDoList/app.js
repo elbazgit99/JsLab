@@ -16,24 +16,7 @@ function renderTasks() {
     list.classList.add("lists");
     list.dataset.tskId = task.id;
 
-    list.addEventListener("change", function markTask(event, checkedTitle) {
-      // yyy.addEventListener("change", function(event) {
-      //     let parent = event.target.closest(".parent");
-      //     let xx = parent.querySelector("#xx");
-
-      //     if (event.target.checked) {
-      //         xx.style.textDecoration = "line-through";
-      //     } else {
-      //         xx.style.textDecoration = "none";
-      //     }
-      // });
-      checkedTitle = event.target.nextElementSibling;
-      //   let isChecked = checkedTitle.querySelector(".titles");
-      let hasChecked = event.target.checked;
-      let checkedStyle = checkedTitle.style.textDecoration = "line-through"
-      let uncheckedStyle = checkedTitle.style.textDecoration = "none"
-      hasChecked ? checkedStyle : uncheckedStyle
-    })
+    list.addEventListener("change",markTask)
 
     const checkListBtn = document.createElement("input");
     checkListBtn.type = "checkbox";
@@ -56,11 +39,13 @@ function renderTasks() {
 }
 renderTasks();
 
-// listeninElem ,checkedWrapper ,lineThroght,
 function markTask(event) {
-  let checkedElemnt = event.currentTarget.closest(".");
+  checkedTitle = event.target.nextElementSibling;
+  let hasChecked = event.target.checked;
+  checkedTitle.classList.toggle('done', hasChecked)
+  // hasChecked ? checkedStyle : uncheckedStyle
 }
 
-function removeTask() {}
+function removeTask() { }
 
-function filterByStatus(done, status) {}
+function filterByTaskStatus(done, status) { }
