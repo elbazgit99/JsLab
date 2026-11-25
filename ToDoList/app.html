@@ -18,21 +18,23 @@
           placeholder="What needs to be done?"
           autocomplete="off"
         />
-        <button type="submit">Add</button>
+        <button type="submit" id="addBtn" >Add</button>
 
       </form>
       <p id="todo-error" class="error" hidden>Please type a task first.</p>
       <fieldset  class="filters" aria-label="Filter tasks">
         <label >
-          <input name="todoCheck"  type="radio" data-filter="all" class="active">
+          <input id="all" name="dataFilters"  type="radio" data-filter="all" class="active">
           <span class="inSpns">All</span>
         </label>
+
         <label >
-          <input name="todoCheck" type="radio" data-filter="active">
+          <input id="active" name="dataFilters" type="radio" data-filter="active">
           <span class="inSpns">Active</span>
         </label>
+
         <label >
-          <input name="todoCheck" type="radio" data-filter="done">
+          <input id="done" name="dataFilters" type="radio" data-filter="done">
           <span class="inSpns">Done</span>
         </label>
         
