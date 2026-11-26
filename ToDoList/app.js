@@ -1,9 +1,16 @@
+// First visit: loads your three default tasks.
 
-let tasks = [
+// After adding tasks: loads saved tasks.
+
+// After refreshing: restores saved tasks.
+
+let tasks = JSON.parse(localStorage.getItem('newTasks')) || [
   { id: 1, title: "Read the DOM chapter", done: true },
   { id: 2, title: "Practise filter()", done: false },
   { id: 3, title: "Build the todo list", done: false },
 ];
+
+function saveTasks(){localStorage.setItem("newTasks", JSON.stringify(tasks))}
 
 const urderedList = document.querySelector("#todo-list");
 const count = document.querySelector("#todo-count");
@@ -22,6 +29,8 @@ function createTask(event) {
     done: false,
   };
   tasks.unshift(newTask);
+  saveTasks()
+
   console.log(tasks);
   createTaskInput.value = "";
   renderTasks();
@@ -89,7 +98,6 @@ function renderTasks(displayTasks = tasks) {
     urderedList.append(list);
     if (task.done) {
       checkListBtn.checked = true; //////
-      localStorage.getItem("done", "true")
       taskTitle.classList.add("done"); ///
       return  
     }
@@ -105,10 +113,12 @@ function markTask(event) {
   checkedTitle.classList.toggle("done", hasChecked);
   const eachTask = tasks.find((task) => task.id === checkedId);
   eachTask.done = hasChecked;
+  saveTasks() // When marking a task as done: 
 }
 
 function removeTask(taskId) {
   tasks = tasks.filter((task) => taskId !== task.id);
+  saveTasks() ///////
   renderTasks();
   return;
 }
