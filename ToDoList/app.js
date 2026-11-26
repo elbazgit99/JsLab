@@ -17,6 +17,43 @@ const count = document.querySelector("#todo-count");
 
 const createTaskInput = document.getElementById("todo-input");
 const addBtn = document.getElementById("addBtn");
+addBtn.addEventListener("click", createTask);
+
+function renderTasks(displayTasks = tasks) {
+  urderedList.replaceChildren();
+
+  displayTasks.forEach((task) => {
+    const list = document.createElement("li");
+    list.classList.add("lists");
+    list.dataset.tskId = task.id;
+    list.addEventListener("change", markTask);
+
+    const checkListBtn = document.createElement("input");
+    checkListBtn.type = "checkbox";
+
+    const taskTitle = document.createElement("span");
+    taskTitle.classList.add("titles");
+    taskTitle.textContent = task.title;
+    taskTitle.value = task.title;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "⛌";
+    deleteBtn.classList.add("deleteBtns");
+
+    deleteBtn.addEventListener("click", () => {
+      removeTask(task.id);
+    });
+    list.append(checkListBtn, taskTitle, deleteBtn);
+    urderedList.append(list);
+    if (task.done) {
+      checkListBtn.checked = true; //////
+      taskTitle.classList.add("done"); ///
+      return  
+    }
+  });
+}
+renderTasks();
+
 
 function createTask(event) {
   event.preventDefault();
@@ -68,42 +105,7 @@ function inputValidator() {
 }
 // inputValidator()
 
-addBtn.addEventListener("click", createTask);
 
-function renderTasks(displayTasks = tasks) {
-  urderedList.replaceChildren();
-
-  displayTasks.forEach((task) => {
-    const list = document.createElement("li");
-    list.classList.add("lists");
-    list.dataset.tskId = task.id;
-    list.addEventListener("change", markTask);
-
-    const checkListBtn = document.createElement("input");
-    checkListBtn.type = "checkbox";
-
-    const taskTitle = document.createElement("span");
-    taskTitle.classList.add("titles");
-    taskTitle.textContent = task.title;
-    taskTitle.value = task.title;
-
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "⛌";
-    deleteBtn.classList.add("deleteBtns");
-
-    deleteBtn.addEventListener("click", () => {
-      removeTask(task.id);
-    });
-    list.append(checkListBtn, taskTitle, deleteBtn);
-    urderedList.append(list);
-    if (task.done) {
-      checkListBtn.checked = true; //////
-      taskTitle.classList.add("done"); ///
-      return  
-    }
-  });
-}
-renderTasks();
 
 function markTask(event) {
   const checkedTitle = event.target.nextElementSibling;
